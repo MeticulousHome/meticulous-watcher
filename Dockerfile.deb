@@ -23,8 +23,11 @@ FROM debian:bookworm AS packager
 
 RUN apt-get update -y && apt-get install -y --no-install-recommends dpkg-dev gettext-base
 
-ARG VERSION=0.1.0
+# No default: the version is computed by build-deb.sh, and a build that forgets
+# to pass it must not produce a package.
+ARG VERSION
 ARG ARCH=amd64
+RUN test -n "${VERSION}" || { echo "VERSION build arg is required, build with build-deb.sh" >&2; exit 1; }
 
 WORKDIR /pkg
 
