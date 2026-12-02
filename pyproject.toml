@@ -1,6 +1,6 @@
 [project]
 name = "meticulous-watcher"
-version = "0.1.0"
+version = "1.0.0"
 description = "Meticulous Espresso Machine Watcher"
 requires-python = ">=3.11"
 dependencies = [
